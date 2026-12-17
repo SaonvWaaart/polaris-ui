@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自定义配色与材质</title><link rel="stylesheet" href="sdk-style.css"><body><header><div><a href="../index.html">LiquidGlass UI 2.4.5 / SDK</a></div></header><main><h1>自定义配色与材质</h1>
+<p>所有整数颜色使用 <strong>ARGB</strong>：<code>0xAARRGGBB</code>。<code>Colors.hex(&quot;#RRGGBB&quot;)</code> 自动补充不透明 alpha；8 位十六进制是 <code>#AARRGGBB</code>，不是 CSS 的 <code>#RRGGBBAA</code>。</p>
+<pre><code>Theme theme = Theme.dark()
+    .background(Colors.hex(&quot;#15111C&quot;))
+    .backgroundAccent(Colors.hex(&quot;#3A2E49&quot;))
+    .surface(Colors.hex(&quot;#241A30&quot;))
+    .text(Colors.hex(&quot;#F4EEF8&quot;))
+    .muted(Colors.hex(&quot;#B9AFC5&quot;))
+    .accent(Colors.hex(&quot;#DBCBEB&quot;))
+    .accentText(Colors.hex(&quot;#251B30&quot;))
+    .highlight(Colors.hex(&quot;#F3E6FF&quot;))
+    .shadow(Colors.BLACK)
+    .disabledText(Colors.hex(&quot;#807187&quot;))
+    .antialiasing(Antialiasing.HIGH)
+    .textMode(TextMode.AUTO);
+ui.setTheme(theme);
+</code></pre>
+<p><code>Theme.light()</code> 和 <code>Theme.dark()</code> 的默认强调色仍是灰/白/黑。已有公开字段保持可用，例如 <code>ui.theme().sigma = 18</code>；链式颜色 setter 只是更清晰的配置入口。</p>
+<p><code>surface</code> 是玻璃混合色；<code>tint(float)</code> 是混合强度。使用 <code>tint(0.25f)</code> 明确传入 float；<code>tint(int)</code> 接收颜色，等同于 surface，不要用整数 1 来表达 100% 混合。</p>
+<p><code>highlight</code> 直接进入玻璃 shader 的边缘反射颜色，alpha 调整其贡献；<code>shadow</code> 是背光侧的边缘暗部颜色，和模态遮罩 <code>shade</code> 不是同一项。高光仍有增亮上限，不恢复刺眼白圈。</p>
+<p><code>accent</code> / <code>accentText</code> 为按钮、开关、滑块等提供强调色和强调色上的文字。<code>selected</code> 供使用选择填充的文本/列表/数据控件；按钮的玻璃选中仍通过 accent 加 selectedTint 改变材质。<code>field</code>、<code>border</code> 供对应图元使用。danger/success/warning 是主题语义色，也可由宿主自定义控件引用，不表示库会自动识别任意业务消息的重要程度。</p>
+<p><code>hoverTint</code>、<code>pressTint</code>、<code>selectedTint</code> 是状态混合增量，不是叠放的新矩形。原先的按下收缩、释放回弹、开关滑动和通知动画保留。</p>
+<p>背景配色影响 DesktopWindow 的内置演示背景。接入宿主已经绘制的 3D 场景时，宿主负责画背景；设置 Theme.background 不会偷偷覆盖已有 framebuffer。</p>
+<p>颜色选择器自身的 HSV 色谱始终保留全色域。修改全局黑白主题不应把选择器色谱也变成灰色。</p>
+<p>完整可运行示例：<code>examples/CustomPalette.java</code>。从根目录执行 <code>run-example.cmd 21 CustomPalette</code> 或 <code>sh run-example.sh 8 CustomPalette</code>。</p>
+<h2>实时材质调整</h2>
+<p>当前版本的全局材料参数可在展示右上角 LiquidGlass 设置中调整，也可通过 <code>ui.theme().sigma(18).blur(.98f).refraction(16).shine(.82f).dispersion(.85f).tint(.2f).opacity(1)</code> 设置。详细范围和 tint 的 float/int 重载区别见 <a href="MATERIAL-SETTINGS.html">实时材质设置</a>。背景网格由 <code>ui.background().grid(true)</code> 控制，而不是主题颜色字段。</p>
+<p>2.4.3 中 <code>highlight</code> / <code>shadow</code> 配色仍控制实际光学反射；默认只调整高光与色散的强度，没有恢复蓝色主题。见 <a href="EDGE-OPTICS.html">高光与色散</a>。</p></main><footer>离线文档 · 源码生成的 API 与可编译示例</footer></body></html>

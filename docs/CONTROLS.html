@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>68 种控件目录</title><link rel="stylesheet" href="sdk-style.css"><body><header><div><a href="../index.html">LiquidGlass UI 2.4.5 / SDK</a></div></header><main><h1>68 种控件目录</h1>
+<p>下表逐项对应用户清单。所有类位于 <code>polaris.sdk.ui.controls</code>。公开类存在且可实例化，基础行为已实现；同类菜单、容器等有意继承/复用机制，不是 68 套不相关绘图引擎。</p>
+<p>“展示位置”对应 Gallery 原有八个控件分类；第九页“绘制与配色”专门展示新渲染功能。测试包括 68 类的构造/绘制分派、代表性状态测试和真实窗口检查；不表示表中每一种边缘交互都经过自动测试。</p>
+<table>
+<tr><th>#</th><th>用户名称</th><th>Java 类</th><th>展示位置</th><th>本版行为与边界</th></tr>
+<tr><td>1</td><td>按钮</td><td><code>Button</code></td><td>基础控件</td><td>点击、Enter/Space、启用/禁用、onClick；鼠标释放到外部取消点击</td></tr>
+<tr><td>2</td><td>标签</td><td><code>Label</code></td><td>基础控件</td><td>静态文字、字号和颜色；不负责自动富文本排版</td></tr>
+<tr><td>3</td><td>复选框</td><td><code>CheckBox</code></td><td>基础控件</td><td>鼠标/键盘切换布尔值与 onChange；没有三态模式</td></tr>
+<tr><td>4</td><td>单选按钮</td><td><code>RadioButton</code></td><td>基础控件</td><td>单选外观和选中状态；互斥组合使用 RadioGroup</td></tr>
+<tr><td>5</td><td>开关</td><td><code>Switch</code></td><td>基础控件</td><td>开/关状态、点击/键盘和状态事件</td></tr>
+<tr><td>6</td><td>输入框</td><td><code>TextField</code></td><td>文本输入</td><td>光标、选区、删除、剪贴板、撤销/重做、提交；UTF-16 模型</td></tr>
+<tr><td>7</td><td>多行文本框</td><td><code>TextArea</code></td><td>文本输入</td><td>多行硬换行、编辑/选区、滚动；没有自动软换行/富文本</td></tr>
+<tr><td>8</td><td>密码框</td><td><code>PasswordField</code></td><td>文本输入</td><td>密码掩码、禁用复制/剪切；值仍是 Java String，不承诺内存安全擦除</td></tr>
+<tr><td>9</td><td>搜索框</td><td><code>SearchField</code></td><td>文本输入</td><td>文本编辑、搜索提示、清空按钮与提交回调</td></tr>
+<tr><td>10</td><td>滑动条</td><td><code>Slider</code></td><td>数值反馈</td><td>鼠标拖动、键盘、范围/步长及数值状态</td></tr>
+<tr><td>11</td><td>进度条</td><td><code>ProgressBar</code></td><td>数值反馈</td><td>确定进度、横向填充和数值设置；不是任务执行器</td></tr>
+<tr><td>12</td><td>滚动条</td><td><code>ScrollBar</code></td><td>数值反馈</td><td>独立水平/垂直滚动条、页比例与值；可由宿主绑定滚动模型</td></tr>
+<tr><td>13</td><td>下拉框</td><td><code>ComboSelect</code></td><td>文本输入</td><td>只读选项按钮 + PopupMenu、键盘选择、selectedIndex/value</td></tr>
+<tr><td>14</td><td>组合框</td><td><code>ComboBox</code></td><td>文本输入</td><td>可编辑文本 + 预设选项弹出；不强制只能取预设值</td></tr>
+<tr><td>15</td><td>列表框</td><td><code>ListBox</code></td><td>数据视图</td><td>单选、滚轮、方向键、双击回调；只绘制当前可见行</td></tr>
+<tr><td>16</td><td>微调器</td><td><code>Spinner</code></td><td>文本输入</td><td>横向 − 数值 ＋；默认无底板，数字切换/符号回弹；范围/步长、中心编辑；不是加载动画</td></tr>
+<tr><td>17</td><td>选项卡</td><td><code>Tabs</code></td><td>容器导航</td><td>标签头、选中页切换与左右键；非选中页隐藏</td></tr>
+<tr><td>18</td><td>菜单栏</td><td><code>MenuBar</code></td><td>菜单弹窗</td><td>容纳菜单按钮的横向栏；复用 Panel / DropDownMenu</td></tr>
+<tr><td>19</td><td>下拉菜单</td><td><code>DropDownMenu</code></td><td>菜单弹窗</td><td>菜单入口按钮及 PopupMenu；与 ComboSelect 的数据选择语义不同</td></tr>
+<tr><td>20</td><td>右键菜单</td><td><code>RightClickMenu</code></td><td>菜单弹窗</td><td>用于 Widget.context 的右键菜单语义类；复用 PopupMenu</td></tr>
+<tr><td>21</td><td>工具栏</td><td><code>ToolBar</code></td><td>菜单弹窗</td><td>横向按钮/图标容器；业务命令由 onClick 提供</td></tr>
+<tr><td>22</td><td>状态栏</td><td><code>StatusBar</code></td><td>菜单弹窗</td><td>左右两侧状态文字</td></tr>
+<tr><td>23</td><td>提示框</td><td><code>Callout</code></td><td>数值反馈</td><td>面板内持久提示框，标题/内容；不抢输入焦点</td></tr>
+<tr><td>24</td><td>Tooltip</td><td><code>Tooltip</code></td><td>基础控件</td><td>可创建的提示控件；Widget.tooltip 另外提供延迟悬停显示</td></tr>
+<tr><td>25</td><td>通知框</td><td><code>Notification</code></td><td>数值反馈</td><td>自动消失的通知，交由 Ui 通知队列管理；不强制打断输入</td></tr>
+<tr><td>26</td><td>对话框</td><td><code>Dialog</code></td><td>菜单弹窗</td><td>可拖动标题栏、关闭按钮、子控件、非模态显示</td></tr>
+<tr><td>27</td><td>模态框</td><td><code>Modal</code></td><td>菜单弹窗</td><td>对话框上增加遮罩、阻止底层鼠标输入、限制 Tab 焦点范围</td></tr>
+<tr><td>28</td><td>消息框</td><td><code>MessageBox</code></td><td>菜单弹窗</td><td>消息内容与确认/取消回调；复用 Modal</td></tr>
+<tr><td>29</td><td>面板</td><td><code>Panel</code></td><td>容器导航</td><td>玻璃容器及绝对/行/列/网格四种布局</td></tr>
+<tr><td>30</td><td>分组框</td><td><code>GroupBox</code></td><td>容器导航</td><td>带组标题的 Panel；可以容纳任意子控件</td></tr>
+<tr><td>31</td><td>折叠面板</td><td><code>Accordion</code></td><td>容器导航</td><td>标题点击展开/折叠，折叠内容不参与一般命中/焦点导航</td></tr>
+<tr><td>32</td><td>分割面板</td><td><code>SplitPane</code></td><td>容器导航</td><td>两个子区域、可拖动分割位置；不是多窗停靠系统</td></tr>
+<tr><td>33</td><td>滚动面板</td><td><code>ScrollPane</code></td><td>容器导航</td><td>内容裁剪、滚动和滚动条；焦点可自动显露</td></tr>
+<tr><td>34</td><td>树状图</td><td><code>TreeView</code></td><td>数据视图</td><td>TreeNode 层级、展开/折叠、选择和方向键；没有异步树数据源</td></tr>
+<tr><td>35</td><td>表格</td><td><code>Table</code></td><td>数据视图</td><td>字符串单元格、单行选择、列排序、双击对话框编辑；非电子表格</td></tr>
+<tr><td>36</td><td>网格视图</td><td><code>GridView</code></td><td>数据视图</td><td>等列文本瓦片、选择/滚动；不含图片缩略图加载系统</td></tr>
+<tr><td>37</td><td>属性表</td><td><code>PropertyGrid</code></td><td>数据视图</td><td>按布尔/数字/文本类型创建编辑器，属性回调；数字回传为 double</td></tr>
+<tr><td>38</td><td>分页器</td><td><code>Paginator</code></td><td>容器导航</td><td>页数、当前页、前后翻页；数据分页查询由调用方执行</td></tr>
+<tr><td>39</td><td>侧边栏</td><td><code>Sidebar</code></td><td>主导航</td><td>纵向项目选择栏；复用列表选择机制</td></tr>
+<tr><td>40</td><td>导航栏</td><td><code>NavBar</code></td><td>容器导航</td><td>横向互斥导航项目；选中事件由业务处理</td></tr>
+<tr><td>41</td><td>面包屑</td><td><code>Breadcrumb</code></td><td>容器导航</td><td>路径段绘制与点击回调；不自动连接文件系统</td></tr>
+<tr><td>42</td><td>颜色选择器</td><td><code>ColorPicker</code></td><td>选择器</td><td>GPU HSV 饱和度/明度平面、色相/Alpha、十六进制输入</td></tr>
+<tr><td>43</td><td>日期选择器</td><td><code>DatePicker</code></td><td>选择器</td><td>LocalDate 模型、月份切换、日历和方向键选择；含闰日处理</td></tr>
+<tr><td>44</td><td>时间选择器</td><td><code>TimePicker</code></td><td>选择器</td><td>LocalTime 模型，三个等宽横向微调器、统一间距；没有时区与时间段选择</td></tr>
+<tr><td>45</td><td>文件选择器</td><td><code>FilePicker</code></td><td>选择器</td><td>异步只读本地文件浏览、路径/磁盘导航和选择回调；没有保存/覆盖</td></tr>
+<tr><td>46</td><td>目录选择器</td><td><code>DirectoryPicker</code></td><td>选择器</td><td>同一个只读浏览器的目录模式，返回 Path；不创建目录</td></tr>
+<tr><td>47</td><td>图标按钮</td><td><code>IconButton</code></td><td>基础控件</td><td>紧凑图标文字按钮与 Tooltip；不是完整 SVG/位图库</td></tr>
+<tr><td>48</td><td>切换按钮</td><td><code>ToggleButton</code></td><td>基础控件</td><td>保持按下状态的按钮与布尔值回调</td></tr>
+<tr><td>49</td><td>单选按钮组</td><td><code>RadioGroup</code></td><td>基础控件</td><td>组内互斥选项、索引选择；通常通过组的 select 改变选中项</td></tr>
+<tr><td>50</td><td>按钮组</td><td><code>ButtonGroup</code></td><td>基础控件</td><td>成组排列/选择按钮；不是操作系统工具栏绑定</td></tr>
+<tr><td>51</td><td>列表项</td><td><code>ListItem</code></td><td>基础控件</td><td>可独立创建、选择的列表项</td></tr>
+<tr><td>52</td><td>树节点</td><td><code>TreeNode</code></td><td>数据视图</td><td>树节点模型、子节点、展开状态，也可单独放入控件树</td></tr>
+<tr><td>53</td><td>表格单元格</td><td><code>TableCell</code></td><td>数据视图</td><td>可编辑文字单元格，作为 Table 的模型或独立编辑控件</td></tr>
+<tr><td>54</td><td>标签页</td><td><code>TabPage</code></td><td>容器导航</td><td>带标题的页面容器，交由 Tabs 选择显示</td></tr>
+<tr><td>55</td><td>卡片</td><td><code>Card</code></td><td>基础控件</td><td>标题、副标题和内容组合的卡片容器</td></tr>
+<tr><td>56</td><td>头像</td><td><code>Avatar</code></td><td>基础控件</td><td>圆形姓名缩写头像；当前不加载用户照片</td></tr>
+<tr><td>57</td><td>徽章</td><td><code>Badge</code></td><td>基础控件</td><td>短文字/数字徽章</td></tr>
+<tr><td>58</td><td>分隔线</td><td><code>Separator</code></td><td>基础控件</td><td>水平或垂直分隔线</td></tr>
+<tr><td>59</td><td>加载指示器</td><td><code>SpinnerIndicator</code></td><td>数值反馈</td><td>按 UI 时间旋转的 SDF 圆弧加载指示器</td></tr>
+<tr><td>60</td><td>环形进度条</td><td><code>RingProgress</code></td><td>数值反馈</td><td>确定数值的环形进度、进度文字</td></tr>
+<tr><td>61</td><td>拖动条</td><td><code>DragBar</code></td><td>数值反馈</td><td>拖动目标 Widget 或父面板位置；不是系统窗口拖放协议</td></tr>
+<tr><td>62</td><td>范围滑动条</td><td><code>RangeSlider</code></td><td>数值反馈</td><td>双端点范围拖动、选中端点键盘调节、约束 low ≤ high</td></tr>
+<tr><td>63</td><td>数字输入框</td><td><code>NumberField</code></td><td>文本输入</td><td>数字文本、范围钳制、方向键步进、无效值回退</td></tr>
+<tr><td>64</td><td>快捷键输入框</td><td><code>KeyBindingField</code></td><td>文本输入</td><td>捕获组合键、显示快捷键；记录按键，不注册系统级全局热键</td></tr>
+<tr><td>65</td><td>搜索建议框</td><td><code>AutoComplete</code></td><td>文本输入</td><td>预设候选过滤、保持输入焦点、方向键/Enter 接受建议</td></tr>
+<tr><td>66</td><td>弹出菜单</td><td><code>PopupMenu</code></td><td>菜单弹窗</td><td>项目、分隔、禁用/勾选、键盘导航、子菜单；子菜单替换父菜单而非多列级联</td></tr>
+<tr><td>67</td><td>上下文菜单</td><td><code>ContextMenu</code></td><td>菜单弹窗</td><td>上下文菜单语义类，可绑定到 Widget.context；复用 PopupMenu</td></tr>
+<tr><td>68</td><td>命令面板</td><td><code>CommandPalette</code></td><td>菜单弹窗</td><td>命令注册、文本筛选、键盘选择与执行；Ctrl K 可全局打开</td></tr>
+</table>
+<h2>组合关系说明</h2>
+<p><code>Panel</code>、<code>GroupBox</code>、<code>Card</code>、<code>TabPage</code> 等复用子控件容器；<code>TextArea</code>、<code>PasswordField</code>、<code>SearchField</code> 和 <code>NumberField</code> 复用文本编辑基础。TableCell 与 TreeNode 同时承担数据单元和可单独创建的控件角色。</p>
+<p>FilePicker 和 DirectoryPicker 使用额外的公开 <code>FileBrowser</code> 组合控件。它不计入用户的 68 项，而是两种选择器共享的文件浏览窗口。</p>
+<p>Avatar 和 GridView 已提供当前目录描述的功能，不包含未实现的照片/缩略图管线。详情请见 LIMITATIONS.md。</p></main><footer>离线文档 · 源码生成的 API 与可编译示例</footer></body></html>

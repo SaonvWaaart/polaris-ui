@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Morden / LiquidGlass / Normal 材质模板</title><link rel="stylesheet" href="sdk-style.css"><body><header><div><a href="../index.html">LiquidGlass UI 2.4.5 / SDK</a></div></header><main><h1>Morden / LiquidGlass / Normal 材质模板</h1>
+<h2>在示例程序中使用</h2>
+<p>打开任意分类或任意场景，点击右上角 <strong>LiquidGlass 设置</strong>。背景开关下面新增的 <strong>材质模板</strong> 区域有三个按钮：<code>Morden</code>、<code>LiquidGlass</code>、<code>Normal</code>。名称与大小写按请求保留；Morden 没有改成 Modern。</p>
+<p>模板一次设置全部八个数值，不继承上一个模板的部分值。滑杆、横向加减数值编辑器、背景模糊开关都会同步；点击后仍可手动调节，再次点相同模板可恢复这组固定参数。</p>
+<table>
+<tr><th>参数</th><th>Morden</th><th>LiquidGlass</th><th>Normal</th></tr>
+<tr><td>模糊强度 / Gaussian sigma（物理像素）</td><td>15</td><td>1.5</td><td>0</td></tr>
+<tr><td>折射强度</td><td>15</td><td>30</td><td>0</td></tr>
+<tr><td>RGB 色散</td><td>1</td><td>2</td><td>0</td></tr>
+<tr><td>表面不透明度</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>边缘高光</td><td>1.5</td><td>1.5</td><td>1.5</td></tr>
+<tr><td>模糊混合比例</td><td>1.00</td><td>1.00</td><td>0</td></tr>
+<tr><td>材质 tint</td><td>0.5</td><td>0.5</td><td>1</td></tr>
+<tr><td>选中 tint 增量</td><td>0.5</td><td>0.5</td><td>1</td></tr>
+</table>
+<p>Normal 的高光仍为 1.5，这是明确给定的值；没有因名称为 Normal 而额外关闭高光或修改渲染算法。Normal 将 sigma 和 blur 同时设为 0，所以背景模糊开关会关闭。</p>
+<p>手动重新打开背景模糊时，保留原来的开关语义：恢复最后一个非零 sigma，不修改 blur 混合比例。因此从 Normal 手动开启模糊开关后，还要调高混合比例才会显示混合后的模糊；再次选择 Morden 或 LiquidGlass 会同时恢复两项。模板不会把不相关的开关操作变成隐式应用另一套参数。</p>
+<h2>保留哪些状态</h2>
+<p>只修改表中八项材质值。不会更换 Theme 对象，不改变深浅色、全局颜色、字体、字号、圆角、抗锯齿、背景网格、背景动画、控件动效或已有场景状态。</p>
+<p>示例启动默认材质不变；首次打开设置也不自动应用模板。原有“通透”“柔和”“低反光”“恢复默认”仍保留在参数下方。模板行和旧预设行在窄窗口自动换行，使用同一 gap 和共同的尺寸计算，不挤压按钮标签或新增底板。</p>
+<p>当前程序会在同一窗口会话内保留材质调整；关闭后不写入配置文件。本更新没有新增磁盘持久化或账号同步。</p>
+<h2>Java API</h2>
+<p>两个 JDK 目标使用相同 API：</p>
+<pre><code>import polaris.sdk.ui.MaterialPreset;
+
+// 在当前 Ui 的线程中调用。
+MaterialPreset.MORDEN.applyTo(ui.theme());
+MaterialPreset.LIQUID_GLASS.applyTo(ui.theme());
+MaterialPreset.NORMAL.applyTo(ui.theme());
+</code></pre>
+<p><code>applyTo(Theme)</code> 返回传入的同一个 Theme，只写表里的八项。它不会创建窗口或触发额外背景渲染流程。</p>
+<p>需要连正在编辑的数值框也立即刷新时，可通过当前设置面板：</p>
+<pre><code>settingsPanel.applyPreset(MaterialPreset.MORDEN);
+</code></pre>
+<p><code>GlassSettingsPanel.applyPreset</code> 在应用参数后同步所有编辑器，并覆盖该面板里尚未提交的数字文本，避免旧文本失去焦点时把模板值写回旧值。该方法也只应在所属 UI 线程调用。</p>
+<p>公开模板标签通过 <code>MaterialPreset.MORDEN.displayName()</code> 等读取。三项枚举的常量为 <code>MORDEN</code>、<code>LIQUID_GLASS</code>、<code>NORMAL</code>，不会用本地化翻译替换用户要求的界面名称。</p>
+<h2>完整示例</h2>
+<p>源码：<code>examples/MaterialPresets.java</code>。它使用现有控件和 <code>GlassSettingsDialog</code>，不是第二套模拟设置界面。</p>
+<pre><code>sh run-example.sh 8 MaterialPresets
+sh run-example.sh 21 MaterialPresets
+</code></pre>
+<p>Windows 对应 <code>run-example.cmd 8 MaterialPresets</code> 等。</p>
+<p>运行环境限制与其余 SDK 一致。Java 8/21 发布目标都由本次构建实际生成；Windows 原生后端未改动且仍未完成实机验证。</p></main><footer>离线文档 · 源码生成的 API 与可编译示例</footer></body></html>

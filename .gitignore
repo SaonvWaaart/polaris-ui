@@ -1,0 +1,12 @@
+# Local build and generated files
+/build/
+/target/
+/jdk*/lib/
+/jdk*/demo/
+/resources/natives/
+/tests/results/
+/docs/javadoc/
+*.class
+*.log
+.env
+.env.*

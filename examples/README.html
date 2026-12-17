@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>21 个完整示例</title><link rel="stylesheet" href="../docs/sdk-style.css"><body><header><div><a href="../index.html">LiquidGlass UI 2.4.5 / SDK</a></div></header><main><h1>21 个完整示例</h1>
+<p>示例同样受根目录 <a href="../LICENSE">LICENSE</a> （MIT）授权。详见 <a href="../docs/LICENSE.html">许可说明</a>。</p>
+<p>这些文件均已按 Java 8 与 Java 21 目标编译，并直接用同包 library JAR 复核。</p>
+<p><code>Main</code>：最小界面，输入、按钮、结果标签和通知。</p>
+<p><code>HelloGlass</code>：基础窗口与控件创建。</p>
+<p><code>FormExample</code>：表单、输入和事件。</p>
+<p><code>DataExample</code>：列表、树、表格等数据控件。</p>
+<p><code>CustomControlExample</code>：通过 Painter 自定义图元。</p>
+<p><code>HostIntegration</code>：接入宿主已经 current 的 OpenGL context / framebuffer，没有 main。</p>
+<p><code>MaterialMotion</code>：材质与动效。</p>
+<p><code>StepperSpacing</code>：横向减号/数值/加号及一致间距。</p>
+<p><code>RenderingQuality</code>：全局 AA、DPI 覆盖/SDF 字体、字号和输入比较。</p>
+<p><code>BezierCorners</code>：四角独立半径、单角控制柄和实时形状调整。</p>
+<p><code>CustomPalette</code>：完整自定义主题，包括 tint、强调色、背景与高光。</p>
+<p>运行方法（工程根目录）：</p>
+<pre><code>run-example.cmd 8 Main
+run-example.cmd 21 RenderingQuality
+run-example.cmd 8 BezierCorners
+run-example.cmd 21 CustomPalette
+</code></pre>
+<p>Linux：<code>sh run-example.sh 8 Main</code> 等。脚本只用本地 JDK 与打包的 library JAR，不联网下载依赖。</p>
+<p>通用 bounds/radius 等 setter 返回 Widget；专用 setter 返回各自具体类型。示例保留有明确类型的变量，不依赖不存在的链式泛型返回。</p>
+<h2>MaterialControls.java（2.4.2）</h2>
+<p>可运行的实时材质/网格示例。演示 <code>GlassSettingsPanel</code> 直接嵌入、<code>GlassSettingsDialog</code> 浮窗、theme 的带校验参数 API 及 <code>Ui.background()</code>。修改 sigma、模糊混合、折射、高光和 tint 会立即影响同一 Ui 的控件。</p>
+<pre><code>sh run-example.sh 8 MaterialControls
+sh run-example.sh 21 MaterialControls
+</code></pre>
+<p>Windows 使用 <code>run-example.cmd 8 MaterialControls</code> 或 <code>run-example.cmd 21 MaterialControls</code>。</p>
+<h2>OpticsComparison.java（2.4.3）</h2>
+<p>在相同强模糊背景下，同时绘制“全部关闭”“只有边缘高光”“只有 RGB 色散”“高光 + 色散”四块玻璃。右侧仍使用库内的 <code>GlassSettingsPanel</code>，不是另一套伪参数面板。</p>
+<pre><code>sh run-example.sh 8 OpticsComparison
+sh run-example.sh 21 OpticsComparison
+</code></pre>
+<p>Windows 使用对应 <code>.cmd</code> 脚本。此例为了逐项比较而显式放置测试棋盘并调用 backdrop barrier；每组取得已经绘制的背景，不改变主展示程序默认背景或给普通控件增加底板。字体、按压和裁剪路径仍使用原有库。命令行主入口另接受 <code>--frames=N</code>、<code>--screenshot=file.png</code> 和 <code>--light</code>，便于实际渲染复现。</p>
+<h2>新增应用组合场景</h2>
+<p>这些入口只负责开窗口；完整控件与模型逻辑在 <code>src/main/java/polaris/sdk/ui/samples/</code>，并已编入 library JAR。不是用另一套图形技术画一张截图。</p>
+<table>
+<tr><th>入口类</th><th>场景与完整实现</th></tr>
+<tr><td><code>SceneGalleryDemo</code></td><td>六场景合集；<code>SceneExamples</code></td></tr>
+<tr><td><code>FoodDeliveryApp</code></td><td>外卖点餐与购物袋；<code>FoodScene</code></td></tr>
+<tr><td><code>ChatApp</code></td><td>会话/消息/草稿；<code>ChatScene</code></td></tr>
+<tr><td><code>ClientPanelApp</code></td><td>外挂风格 ClickGUI；<code>ClientScene</code>，仅配置UI</td></tr>
+<tr><td><code>MusicPlayerApp</code></td><td>进度与播放控制模拟；<code>MusicScene</code>，不输出音频</td></tr>
+<tr><td><code>PreferencesApp</code></td><td>设置表单及主题；<code>SettingsScene</code></td></tr>
+<tr><td><code>FileWorkspaceApp</code></td><td>内存虚拟目录管理；<code>FilesScene</code>，不操作磁盘</td></tr>
+</table>
+<pre><code>sh run-example.sh 8 FoodDeliveryApp
+sh run-example.sh 21 ChatApp
+sh run-example.sh 21 ClientPanelApp
+sh run-example.sh 8 SceneGalleryDemo
+</code></pre>
+<p>Windows 对应 <code>run-example.cmd 8 FoodDeliveryApp</code> 等。所有入口可从当前 library JAR 编译；Java 21 版需用 Java 21+ 运行。</p>
+<p>新场景入口支持 <code>--frames=N</code>、<code>--screenshot=PATH</code>、<code>--grid</code>、<code>--light</code>、<code>--no-animation</code>。需要传这些自动测试参数时可以先编译，再直接用 classpath 启动（Shell脚本默认只接受目标与主类）：</p>
+<pre><code>sh compile-examples.sh 8
+java -cp 'jdk8/lib/liquidglass-ui-jdk8.jar:build/examples-jdk8' FoodDeliveryApp --frames=20 --screenshot=food.png
+</code></pre>
+<p>Windows classpath 分隔符是 <code>;</code>。运行边界、嵌入已有窗口与状态模型说明见 <a href="../docs/SCENE-EXAMPLES.html">场景示例</a>。</p>
+<h2>MaterialPresets.java（2.4.5）</h2>
+<p>独立运行的模板示例，启动时使用 Morden，浮动设置里可直接切换三组完整参数。调用 <code>MaterialPreset.applyTo(ui.theme())</code> 或 <code>GlassSettingsPanel.applyPreset(...)</code> 都作用于真实材质。</p>
+<pre><code>sh run-example.sh 8 MaterialPresets
+sh run-example.sh 21 MaterialPresets
+</code></pre>
+<p>Windows 使用 <code>run-example.cmd 8 MaterialPresets</code> 等。该示例还接受 <code>--frames=N</code>、<code>--screenshot=PATH</code>、<code>--light</code> 作为直接启动参数。</p></main><footer>离线文档 · 源码生成的 API 与可编译示例</footer></body></html>
