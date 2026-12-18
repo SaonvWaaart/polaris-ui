@@ -1,0 +1,38 @@
+name: Headless Java checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  logic:
+    name: ${{ matrix.os }} / Java ${{ matrix.release }} target
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        release: [8, 21]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile and run headless behavior tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=build/ci-${{ matrix.release }}
+          mkdir -p "$out"
+          find src/main/java -name '*.java' -type f | sort > "$out/sources.txt"
+          javac --release ${{ matrix.release }} -encoding UTF-8 -d "$out" @"$out/sources.txt"
+          javac --release ${{ matrix.release }} -encoding UTF-8 -cp "$out" -d "$out" tests/LogicTest.java
+          java -Djava.awt.headless=true -cp "$out" LogicTest

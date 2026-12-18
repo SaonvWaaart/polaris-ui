@@ -28,3 +28,20 @@ archived in `licenses/` and do not govern this MIT source publication.
 The SDK's source includes the original documentation and notices. The
 repo omits generated Javadoc, demonstration images and all compiled
 binaries. The existing build produces the binaries locally.
+
+## Continuous integration (headless)
+
+The GitHub Actions workflow compiles the Java sources with JDK 21 using both `--release 8` and `--release 21`, then runs `LogicTest` in headless mode on Linux and Windows. It does not build the native renderer or verify GPU, shader or window rendering. The native and graphical checks remain separate.
+
+To reproduce locally with a POSIX shell and JDK 21:
+
+```sh
+out=build/ci-8
+mkdir -p "$out"
+find src/main/java -name '*.java' -type f | sort > "$out/sources.txt"
+javac --release 8 -encoding UTF-8 -d "$out" @"$out/sources.txt"
+javac --release 8 -encoding UTF-8 -cp "$out" -d "$out" tests/LogicTest.java
+java -Djava.awt.headless=true -cp "$out" LogicTest
+```
+
+Repeat with release 21 and a different output directory. No OpenGL driver or external network access is needed for these logic checks.
