@@ -2,7 +2,24 @@
 
 本仓库提供 PolarisUI SDK 2.4.5 的 Java 源码版，包含 Java 控件库、C/JNI 原生渲染后端、GLSL 着色器、示例程序与测试套件。独立 C++ SDK 与官网源码不在本仓库内；官网 [下载页](https://ui.polarise.lol/download) 提供单独的预编译发行包，许可应以对应下载包的声明为准。
 
-本仓库仅分发源代码与文档，不包含预编译 JAR、原生动态库（`.dll` / `.so`）、生成的 Javadoc、离线文档站点（`index.html`）及演示图片。运行桌面图形程序前，需先构建原生渲染库，再编译 Java 目标。完整源码构建步骤见 [BUILD-FROM-SOURCE.md](BUILD-FROM-SOURCE.md)，历史变更见 [CHANGELOG.md](CHANGELOG.md)。
+本仓库仅分发源代码与文档，不包含预编译 JAR、原生动态库（`.dll` / `.so`）、生成的 Javadoc、离线文档站点（`index.html`）。运行桌面图形程序前，需先构建原生渲染库，再编译 Java 目标。完整源码构建步骤见 [BUILD-FROM-SOURCE.md](BUILD-FROM-SOURCE.md)，历史变更见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 界面示例
+
+以下截图由 PolarisUI 2.4.5 的 **Java SDK + OpenGL 后端**实际渲染。点击图片可查看原图。
+
+[![零染色、零模糊的玻璃折射效果](docs/images/refraction-zero.png)](docs/images/refraction-zero.png)
+
+| 材质配置 | 深色音乐播放器 |
+| --- | --- |
+| [![玻璃材质配置面板](docs/images/material-settings.png)](docs/images/material-settings.png) | [![深色音乐播放器界面](docs/images/music-dark.png)](docs/images/music-dark.png) |
+| 实时调节模糊、折射、色散和高光。 | 曲目列表、收藏、播放进度与音量控件。 |
+| **浅色偏好设置** | **浅色文件管理** |
+| [![浅色偏好设置界面](docs/images/settings-light.png)](docs/images/settings-light.png) | [![浅色文件管理界面](docs/images/files-light.png)](docs/images/files-light.png) |
+| 主题切换、表单、配色与开关。 | 目录树、搜索、文件列表与操作控件。 |
+
+应用场景使用本地示例数据，音乐页仅演示界面。可从 [示例目录](examples/) 查看相关代码，或查看[官网渲染记录](https://ui.polarise.lol/media/render-manifest.json)。
+
 
 ## 核心能力
 
